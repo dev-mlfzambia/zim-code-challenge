@@ -1,0 +1,573 @@
+/* Dashboard.css - Premium Fintech Dark Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --fintech-blue: #0A2540;
+  --fintech-primary: #2196F3;
+  --fintech-accent: #00D4FF;
+  --fintech-light: #F6F9FC;
+  --fintech-white: #FFFFFF;
+  --fintech-text: #425466;
+  --fintech-border: rgba(255,255,255,0.12);
+  --fintech-success: #4caf50;
+  --fintech-danger: #f44336;
+  --card-bg: rgba(20, 25, 45, 0.7);
+  --card-border: rgba(255,255,255,0.1);
+  --glass-bg: rgba(15, 20, 40, 0.65);
+}
+
+/* ─── Loan Officer Page Layout ─────────────────────────────────────── */
+
+.lo-page {
+  min-height: calc(100vh - 140px);
+  background: url('../../assets/dashboard_bg.png') no-repeat center center / cover fixed;
+  background-attachment: fixed;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: #e8eaf6;
+}
+
+/* ─── Hero / Greeting Banner ─────────────────────────────────────── */
+
+.lo-hero {
+  position: relative;
+  padding: 3rem 2.5rem;
+  background: linear-gradient(135deg, rgba(10, 37, 64, 0.92), rgba(21, 101, 192, 0.7));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--fintech-border);
+}
+
+.lo-hero-content {
+  max-width: 900px;
+}
+
+.lo-greeting {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #90CAF9;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.lo-name {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.4rem 0;
+  line-height: 1.2;
+}
+
+.lo-role {
+  font-size: 1rem;
+  color: #90CAF9;
+  margin-bottom: 1.8rem;
+}
+
+.lo-stats-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.lo-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255,255,255,0.08);
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.lo-stat-icon { font-size: 1.2rem; }
+.lo-stat-label { font-size: 0.85rem; color: #90CAF9; }
+.lo-stat-value { font-size: 1rem; font-weight: 700; color: #fff; }
+.lo-stat-value.lo-online { color: #81C784; }
+
+/* ─── Quick Actions Section ─────────────────────────────────────── */
+
+.lo-section {
+  padding: 2.5rem;
+}
+
+.lo-section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.4rem 0;
+}
+
+.lo-section-sub {
+  font-size: 0.95rem;
+  color: #90CAF9;
+  margin-bottom: 2rem;
+}
+
+.lo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.lo-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(15, 25, 55, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: #e8eaf6;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.lo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-color, #2196F3);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.lo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+  background: rgba(20, 35, 75, 0.85);
+}
+
+.lo-card:hover::before {
+  opacity: 1;
+}
+
+.lo-card-icon {
+  font-size: 1.7rem;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lo-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.lo-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem 0;
+  color: #fff;
+}
+
+.lo-card-desc {
+  font-size: 0.82rem;
+  color: #90CAF9;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lo-card-arrow {
+  font-size: 1.5rem;
+  color: rgba(255,255,255,0.25);
+  transition: all 0.25s;
+}
+
+.lo-card:hover .lo-card-arrow {
+  color: rgba(255,255,255,0.7);
+  transform: translateX(3px);
+}
+
+/* ─── Branch Manager Dashboard ────────────────────────────────── */
+
+.bm-page {
+  min-height: calc(100vh - 140px);
+  background: url('../../assets/dashboard_bg.png') no-repeat center center / cover fixed;
+  background-attachment: fixed;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: #e8eaf6;
+}
+
+.bm-hero {
+  padding: 2.5rem;
+  background: linear-gradient(135deg, rgba(58, 12, 163, 0.85), rgba(10, 37, 64, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--fintech-border);
+}
+
+.bm-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.3rem 0;
+}
+
+.bm-hero p {
+  color: #CE93D8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.bm-body {
+  padding: 2rem 2.5rem;
+}
+
+.bm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.bm-stat-card {
+  background: rgba(15, 25, 55, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.bm-stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.bm-stat-label {
+  font-size: 0.8rem;
+  color: #9E9E9E;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.bm-stat-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.bm-section {
+  background: rgba(15, 25, 55, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bm-section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.8rem;
+  margin: 0 0 1rem 0;
+}
+
+/* ─── Shared Tables ────────────────────────────────── */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.table th {
+  background: rgba(255,255,255,0.05);
+  color: #90CAF9;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.table td {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: #CFD8DC;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: rgba(255,255,255,0.03); }
+
+/* ─── Buttons ────────────────────────────────── */
+
+.btn-success {
+  background: #388e3c;
+  color: white;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-right: 0.5rem;
+  transition: all 0.2s;
+}
+.btn-success:hover { background: #2e7d32; transform: translateY(-1px); }
+
+.btn-danger {
+  background: #c62828;
+  color: white;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.btn-danger:hover { background: #b71c1c; transform: translateY(-1px); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #1565C0, #1976D2);
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(25, 118, 210, 0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(25, 118, 210, 0.5); }
+
+/* ─── Error/Success ────────────────────────────── */
+
+.error-message {
+  color: #ef9a9a;
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  padding: 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.success-message {
+  color: #a5d6a7;
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  padding: 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Legacy page wrapper compatibility ──────── */
+.page, .dashboard-page {
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--fintech-blue);
+}
+
+
+.dashboard-page {
+  background-color: var(--fintech-light);
+  min-height: calc(100vh - 140px);
+  padding: 2rem;
+  color: var(--fintech-text);
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+}
+
+.dashboard-header .subtitle {
+  color: var(--fintech-blue);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.text-muted {
+  color: #8898AA;
+  font-size: 1.1rem;
+}
+
+/* Grids & Cards */
+.dashboard-grid, .summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-card, .card {
+  background: var(--fintech-white);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--fintech-shadow);
+  transition: all 0.3s ease;
+  border: 1px solid var(--fintech-border);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--fintech-shadow-hover);
+}
+
+/* Action Cards for LO Dashboard */
+.action-card {
+  display: flex;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  gap: 1rem;
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  background: rgba(0, 212, 255, 0.1);
+  padding: 0.8rem;
+  border-radius: 12px;
+}
+
+.card-content h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--fintech-blue);
+  font-size: 1.25rem;
+}
+
+.card-content p {
+  margin: 0;
+  color: var(--fintech-text);
+  font-size: 0.95rem;
+}
+
+/* Summary Cards specific */
+.summary-cards .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.summary-cards .card h3 {
+  font-size: 1rem;
+  color: #8898AA;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.summary-cards .card p {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--fintech-blue);
+  margin: 0;
+}
+
+/* Tables */
+.dashboard-section {
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-section h3 {
+  color: var(--fintech-blue);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--fintech-border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--fintech-white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--fintech-shadow);
+}
+
+.table th, .table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+}
+
+.table th {
+  background-color: #F8FAFC;
+  color: #8898AA;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--fintech-border);
+}
+
+.table td {
+  border-bottom: 1px solid var(--fintech-border);
+  color: var(--fintech-text);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover {
+  background-color: #F8FAFC;
+}
+
+/* Buttons */
+button {
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.btn-success {
+  background-color: var(--fintech-success);
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.btn-success:hover {
+  background-color: #00b31e;
+}
+
+.btn-danger {
+  background-color: var(--fintech-danger);
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background-color: #cc0029;
+}
