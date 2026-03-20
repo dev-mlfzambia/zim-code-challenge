@@ -25,6 +25,7 @@ import GroupRegistration from './pages/groups/GroupRegistration';
 // Loans
 import IndividualLoanApplication from './pages/loans/IndividualLoanApplication';
 import GroupLoanApplication from './pages/loans/GroupLoanApplication';
+import GroupLoanApplicationDetail from './pages/loans/GroupLoanApplicationDetail';
 import LoanUtilisationCheck from './pages/loans/LoanUtilisationCheck';
 import RecordPayment from './pages/loans/RecordPayment';
 
@@ -70,6 +71,7 @@ const App = () => {
                     <Route path="group-reg" element={<GroupRegistration />} />
                     <Route path="loan-app" element={<IndividualLoanApplication />} />
                     <Route path="group-loan" element={<GroupLoanApplication />} />
+                    <Route path="group-loan/:id" element={<GroupLoanApplicationDetail />} />
                     <Route path="record-payment" element={<RecordPayment />} />
                     <Route path="admin" element={<AdminDashboard />} />
                     <Route path="branch-dashboard" element={<BranchManagerDashboard />} />

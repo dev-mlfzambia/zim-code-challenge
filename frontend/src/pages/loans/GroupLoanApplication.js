@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../../api/api";
+import { getGroupLoanApplications } from "../../api/api";
 import SignatureField from "../../components/shared/SignatureField";
 import "../Forms.css";
 
@@ -38,6 +40,14 @@ function GroupLoanApplication() {
         Object.fromEntries(APPROVERS.map(a => [a.sigKey, ""]))
     );
     const [msg, setMsg] = useState("");
+    const [submissions, setSubmissions] = useState([]);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        getGroupLoanApplications()
+            .then(res => setSubmissions(res.data || []))
+            .catch(() => {});
+    }, [msg]); // refresh list after a new submission
 
     const set = (e) => setForm({ ...form, [e.target.name]: e.target.value });
     const setSig = (key, val) => setSignatures(prev => ({ ...prev, [key]: val }));
@@ -92,6 +102,47 @@ function GroupLoanApplication() {
 
     return (
         <div className="page">
+            {/* Previous submissions */}
+            {submissions.length > 0 && (
+                <div className="card" style={{ marginBottom: '1.5rem' }}>
+                    <div className="form-section-title">My Submissions</div>
+                    <table className="member-table" style={{ fontSize: '0.85rem' }}>
+                        <thead>
+                            <tr>
+                                <th>Group</th><th>Centre</th><th>Submitted</th><th>Status</th><th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {submissions.map(s => (
+                                <tr key={s.id}>
+                                    <td>{s.groupName}</td>
+                                    <td>{s.centreName || '—'}</td>
+                                    <td>{new Date(s.createdAt).toLocaleDateString()}</td>
+                                    <td>
+                                        <span style={{
+                                            padding: '2px 10px', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 700,
+                                            background: s.status === 'approved' ? '#1B5E20' : s.status === 'rejected' ? '#B71C1C' : '#E65100',
+                                            color: '#fff'
+                                        }}>
+                                            {s.status}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button
+                                            type="button"
+                                            className="btn-outline"
+                                            style={{ padding: '3px 14px', fontSize: '0.8rem' }}
+                                            onClick={() => navigate(`/group-loan/${s.id}`)}>
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
             <div className="form-doc-header">
                 <div className="form-doc-logo">🏦 microloan<br /><span>foundation</span></div>
                 <div>

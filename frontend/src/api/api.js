@@ -70,6 +70,8 @@ export const getArrears = (branchId) => API.get(`/payments/arrears/${branchId}`)
 export const createClient = (data) => API.post("/clients", data);
 export const getClients = () => API.get("/clients");
 export const getGroups = () => API.get("/group-registrations");
+export const getGroupLoanApplications = () => API.get("/group-loan-applications");
+export const getGroupLoanApplication = (id) => API.get(`/group-loan-applications/${id}`);
 export const triggerEcocash = (data) => API.post("/ecocash/ussd-push", data);
 
 // ── Assessments ──────────────────────────────────────────
